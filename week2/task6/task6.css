@@ -1,0 +1,9 @@
+.btn1{
+    background-color: green;
+    color: white;
+    padding: 50px;
+    border-radius: 20px;
+}
+.btn1:hover{
+    background-color: rgb(73, 247, 73);
+}

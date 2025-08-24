@@ -1,0 +1,33 @@
+body{
+    margin: 0;
+    padding: 0;
+    box-sizing: 0;
+}
+.biggest{
+    width: 480px;
+    height: 480px;
+    background-color: blue;
+    margin: 40px 290px;
+    z-index: 3;
+    
+
+}
+.bigger{
+    width: 320px;
+    height: 320px;
+    background-color: greenyellow;
+    margin: 20px 20px;
+    position: absolute;
+    z-index: 2;
+    top:80px;
+    left: 120px
+}
+.big{
+    width: 200px;
+    height: 200px;
+    background-color: red;
+    position: absolute;
+    margin: 60 px 90px;
+    z-index:1;
+    top: 60px;
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fun Moving Box</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(270deg, #221e1e, #fad0c4, #fad0c4, #ffdde1);
+      background-size: 600% 600%;
+      animation: gradientBG 10s ease infinite;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .container {
+      width: 90%;
+      height: 200px;
+      background-color: rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .box {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(45deg, #ff4e50, #f9d423);
+      border-radius: 50%;
+      position: absolute;
+      top: 70px;
+      left: 0;
+      animation: moveBounce 6s ease-in-out infinite alternate,
+                 rotateBox 3s linear infinite,
+                 colorChange 4s ease-in-out infinite;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    @keyframes moveBounce {
+      0% { left: 0; }
+      100% { left: calc(100% - 60px); }
+    }
+
+    @keyframes rotateBox {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes colorChange {
+      0% { background: linear-gradient(45deg, #ff4e50, #f9d423); }
+      50% { background: linear-gradient(45deg, #24c6dc, #514a9d); }
+      100% { background: linear-gradient(45deg, #ff4e50, #f9d423); }
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🚀 Cool Moving & Rotating Ball!</h2>
+  <div class="container">
+    <div class="box"></div>
+  </div>
+
+</body>
+</html>

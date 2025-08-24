@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Kapakana:wght@300..400&family=Playwrite+HU:wght@100..400&display=swap');
+
+p {
+    color: beige;
+    background-color: rgb(47, 41, 41);
+    text-align: center;
+}
+
+#name {
+    color: blueviolet;
+    background-color: bisque;
+    text-align: center;
+}
+
+#red {
+    color: #ff0000;
+    background-color: black;
+    text-align: center;
+}
+
+* {
+    background-image: url('');
+    background-size: 100%;
+    background-position: center;
+
+}
+
+#purple {
+    color: blueviolet;
+    background-color: bisque;
+    text-align: center;
+}
+
+#h1,h2,h3,h4,h6 {
+    color: darkgreen;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background-color: rgb(237, 240, 243);
+}
+
+#box {
+    height: 100px;
+    width: 100px;
+    color: rgb(7, 7, 7);
+    background-color: orangered;
+}
+
+#A1 {
+    background-color: yellow;
+    height: 400px;
+    width: 400px;
+    padding: 15px;
+    margin: 50px;
+    text-align: center;
+    border-style: dotted;
+}
+
+#A2 {
+    background-color: orangered;
+    height: 200px;
+    width: 200px;
+    text-align: center;
+    padding: 50px;
+    border: 20px solid black;
+    margin: 40px;
+    border-style: groove;
+}
+
+.bmw {
+    background: rgb(23, 23, 23);
+    height: 500px;
+    width: 350px;
+    margin: auto;
+    padding: 20px;
+}
+#apu{
+    font-family: "Kapakana", cursive;
+    font-size: 38px;;
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>task 2 boxes</title>
+    <style>
+      /*  .box{
+            width: 150px;
+            height: 150px ;
+            display: inline-block;
+        }
+
+        .red-box{
+            background-color: red;
+        }
+
+        .blue-box{
+            background-color: blue;
+        }*/
+        
+    .container {
+      width: 100%;
+      height: 200px;
+      background-color: #f0f0f0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .box {
+      width:  150px;
+      height: 70px;
+      background-color: rgb(186, 140, 190);
+      position: absolute;
+      top: 75px;
+      left: 0;
+      animation: moveRight 4s linear infinite;
+    }
+
+    @keyframes moveRight {
+      0% { left: 0; }
+      100% { left: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Moving Box Example</h2>
+  <div class="container">
+    <div class="box"></div>
+  </div>
+
+</body>
+</html>
+
+  

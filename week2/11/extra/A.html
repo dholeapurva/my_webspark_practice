@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Space Rocket Animation</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at bottom, #000015, #000);
+      height: 100vh;
+    }
+
+    .sky {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      z-index: 1;
+    }
+
+    .stars::after {
+      content: "";
+      position: absolute;
+      width: 3000px;
+      height: 3000px;
+      background: transparent url('https://i.ibb.co/fYyBY8S/stars.png') repeat;
+      animation: twinkle 100s linear infinite;
+    }
+
+    @keyframes twinkle {
+      from { transform: translate(0, 0); }
+      to { transform: translate(-1000px, -1000px); }
+    }
+
+    .moon {
+      position: absolute;
+      top: 50px;
+      right: 100px;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle at 30% 30%, #fff, #ccc);
+      border-radius: 50%;
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.5);
+      z-index: 2;
+    }
+
+    .rocket {
+      position: absolute;
+      bottom: 30px;
+      left: -100px;
+      width: 60px;
+      height: 120px;
+      background: #fff;
+      border-radius: 30px 30px 10px 10px;
+      transform: rotate(20deg);
+      animation: flyRocket 8s ease-in-out infinite alternate;
+      z-index: 3;
+    }
+
+    .rocket::before {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 40px;
+      background: linear-gradient(to bottom, orange, red, transparent);
+      border-radius: 50%;
+      animation: fire 0.5s infinite alternate;
+    }
+
+    @keyframes fire {
+      0% { height: 30px; opacity: 0.7; }
+      100% { height: 40px; opacity: 1; }
+    }
+
+    @keyframes flyRocket {
+      0% { left: -100px; bottom: 30px; }
+      100% { left: 100%; bottom: 300px; }
+    }
+
+    h2 {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      color: #ffffffdd;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 24px;
+      z-index: 4;
+    }
+  </style>
+</head>
+<body>
+  <div class="sky">
+    <h2>🌌 Rocket to the Stars!</h2>
+    <div class="stars"></div>
+    <div class="moon"></div>
+    <div class="rocket"></div>
+  </div>
+</body>
+</html>

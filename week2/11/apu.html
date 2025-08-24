@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipkart Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f1f3f6;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: #2874f0;
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: flex-end;
+            margin-right: 20px;
+        }
+
+        .logo img {
+            width: 80px;
+            height: 22px;
+        }
+
+        .logo span {
+            color: white;
+            font-size: 11px;
+            font-style: italic;
+            margin-left: 2px;
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            display: flex;
+            margin-right: 20px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 16px;
+            border: none;
+            outline: none;
+            border-radius: 2px 0 0 2px;
+        }
+
+        .search-bar button {
+            background-color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 2px 2px 0;
+            cursor: pointer;
+            color: #2874f0;
+            font-weight: 500;
+        }
+
+        .login-btn {
+            background-color: white;
+            color: #2874f0;
+            padding: 7px 40px;
+            border: none;
+            border-radius: 2px;
+            font-weight: 500;
+            margin-right: 20px;
+            cursor: pointer;
+        }
+
+        .more-options {
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            margin-right: 30px;
+            cursor: pointer;
+        }
+
+        .cart {
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .cart img {
+            width: 20px;
+            height: 20px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        /* Navigation */
+        .nav-container {
+            background-color: white;
+            box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-menu {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            padding: 12px 0;
+            position: relative;
+        }
+
+        .nav-item {
+            margin-right: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .nav-item img {
+            width: 64px;
+            height: 64px;
+        }
+
+        .nav-item span {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* Main Content */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 0;
+        }
+
+        /* Hero Slider */
+        .hero-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .hero-slider {
+            background-color: white;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .hero-slider img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        /* Deals Section */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            padding: 12px 22px;
+            margin-bottom: 5px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .view-all {
+            color: #2874f0;
+            font-weight: 500;
+        }
+
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            background-color: white;
+            padding: 15px;
+            justify-content: space-between;
+        }
+
+        .product-card {
+            width: 18%;
+            margin-bottom: 15px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #f0f0f0;
+        }
+
+        .product-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+        }
+
+        .product-title {
+            font-size: 14px;
+            margin: 10px 0;
+            color: #212121;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-price {
+            font-size: 16px;
+            color: #388e3c;
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            font-size: 12px;
+            color: #878787;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #172337;
+            color: white;
+            padding: 30px 0;
+            margin-top: 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            width: 16.66%;
+            padding: 0 15px;
+        }
+
+        .footer-section h3 {
+            font-size: 14px;
+            color: #878787;
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 5px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .footer-section ul li:hover {
+            text-decoration: underline;
+        }
+
+        .copyright {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+            border-top: 1px solid #454d5e;
+            font-size: 12px;
+            color: #b5b5b5;
+            text-align: center;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 15px;
+                flex-wrap: wrap;
+            }
+
+            .search-bar {
+                order: 1;
+                margin: 10px 0;
+                width: 100%;
+            }
+
+            .nav-menu {
+                padding: 12px 15px;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .product-card {
+                width: 48%;
+            }
+
+            .footer-section {
+                width: 33.33%;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3a18d9ab-97a8-4806-9a63-666e23d9bcda.png" alt="Flipkart logo in white">
+                <span>Explore Plus</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products, brands and more">
+                <button>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                    </svg>
+                </button>
+            </div>
+            <button class="login-btn">Login</button>
+            <div class="more-options">More</div>
+            <div class="cart">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" viewBox="0 0 16 16">
+                  <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                </svg>
+                <span>Cart</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="nav-container">
+        <div class="nav-menu">
+            <div class="nav-item">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/55fe7ed3-8291-439b-a0d1-a86faa021f5e.png" alt="Grocery category icon">
+                <span>Grocery</span>
+            </div>
+            <div class="nav-item">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0fe89b3e-c8b7-45e5-8fbc-323b4daa8f25.png" alt="Mobile category icon">
+                <span>Mobiles</span>
+            </div>
+            <div class="nav-item">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/05d7382e-9ca5-47d3-b487-f0c5098fe051.png" alt="Fashion category icon">
+                <span>Fashion</span>
+            </div>
+            <div class="nav-item">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b228a779-1b12-49a0-ae6f-64c6866060c6.png" alt="Electronics category icon">
+                <span>Electronics</span>
+            </div>
+            <div class="nav-item">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cf98a518-12dd-4b7d-99c3-60f6eb7a77dd.png" alt="Home category icon">
+                <span>Home</span>
+            </div>
+            <div class="nav-item">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a397b313-5085-48a7-9e5e-7d8977facb78.png" alt="Appliances category icon">
+                <span>Appliances</span>
+            </div>
+            <div class="nav-item">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/58ced5a8-3fad-47af-aa4b-8063b64107b4.png" alt="Travel category icon">
+                <span>Travel</span>
+            </div>
+            <div class="nav-item">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/75f84bf0-65e9-46b1-bfb3-0c1948eb9138.png" alt="Toys and More category icon">
+                <span>Toys & More</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="hero-container">
+            <div class="hero-slider">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c3012be6-7749-48fe-96d9-de091baec3cd.png" alt="Flipkart promotional banner showing multiple product discounts">
+            </div>
+        </div>
+
+        <div class="deals-section">
+            <div class="section-header">
+                <h2 class="section-title">Deals of the Day</h2>
+                <div class="view-all">VIEW ALL</div>
+            </div>
+            <div class="products">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1519986d-5e39-4df0-9c72-8bdca03307ec.png" alt="Wireless headphones with noise cancellation in black color">
+                    <div class="product-title">Wireless Headphones with Noise Cancellation</div>
+                    <div class="product-price">₹1,299</div>
+                    <div class="product-desc">25% off</div>
+                </div>
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/371b7e6f-f1ec-4d61-8891-18a3720e9dc9.png" alt="Smart watch with fitness tracking and touch screen">
+                    <div class="product-title">Smart Watch Fitness Tracker</div>
+                    <div class="product-price">₹1,999</div>
+                    <div class="product-desc">30% off</div>
+                </div>
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/99770e30-3f33-499c-a5fc-874fb6c67bd3.png" alt="Bluetooth speaker with 20W output in blue color">
+                    <div class="product-title">Bluetooth Speaker 20W</div>
+                    <div class="product-price">₹899</div>
+                    <div class="product-desc">40% off</div>
+                </div>
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/04991ac8-d464-4b1d-801c-69bd4b0976d6.png" alt="Mobile phone with triple camera setup and AMOLED display">
+                    <div class="product-title">Smartphone with 48MP Camera</div>
+                    <div class="product-price">₹12,999</div>
+                    <div class="product-desc">10% off</div>
+                </div>
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2bbb1a56-ded7-421c-b7c3-7aff86a7ac22.png" alt="Multi-cooker kitchen appliance with 7-in-1 functionality">
+                    <div class="product-title">Multi-cooker 7-in-1</div>
+                    <div class="product-price">₹2,499</div>
+                    <div class="product-desc">35% off</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="discount-section">
+            <div class="section-header">
+                <h2 class="section-title">Discounts for You</h2>
+                <div class="view-all">VIEW ALL</div>
+            </div>
+            <div class="products">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1602ca5b-afe9-49cd-9f39-a98a100f55da.png" alt="Men's running shoes with cushioned soles in grey color">
+                    <div class="product-title">Running Shoes for Men</div>
+                    <div class="product-price">₹1,599</div>
+                    <div class="product-desc">50% off</div>
+                </div>
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0409c9c9-fa64-4e2f-8221-cdc8a1282bf4.png" alt="Women's handbag with multiple compartments in red color">
+                    <div class="product-title">Women's Handbag</div>
+                    <div class="product-price">₹799</div>
+                    <div class="product-desc">60% off</div>
+                </div>
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/85d59808-a0fb-4cb1-b58e-22f2d00e1a81.png" alt="Air conditioner with 1.5 ton capacity and 5-star rating">
+                    <div class="product-title">1.5 Ton AC 5 Star</div>
+                    <div class="product-price">₹32,999</div>
+                    <div class="product-desc">20% off</div>
+                </div>
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3793bdcc-f363-430c-8d9f-d7dbba2081a9.png" alt="LED TV with 43-inch display and smart features">
+                    <div class="product-title">43 Inch Smart LED TV</div>
+                    <div class="product-price">₹23,999</div>
+                    <div class="product-desc">15% off</div>
+                </div>
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/051e6eea-5f68-411d-bb07-da0ed2d6467b.png" alt="Wireless earbuds with charging case and touch controls">
+                    <div class="product-title">Wireless Earbuds</div>
+                    <div class="product-price">₹1,299</div>
+                    <div class="product-desc">30% off</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>ABOUT</h3>
+                <ul>
+                    <li>Contact Us</li>
+                    <li>About Us</li>
+                    <li>Careers</li>
+                    <li>Flipkart Stories</li>
+                    <li>Press</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>HELP</h3>
+                <ul>
+                    <li>Payments</li>
+                    <li>Shipping</li>
+                    <li>Cancellation</li>
+                    <li>FAQ</li>
+                    <li>Report Issue</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>CONSUMER POLICY</h3>
+                <ul>
+                    <li>Return Policy</li>
+                    <li>Terms Of Use</li>
+                    <li>Security</li>
+                    <li>Privacy</li>
+                    <li>Sitemap</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>SOCIAL</h3>
+                <ul>
+                    <li>Facebook</li>
+                    <li>Twitter</li>
+                    <li>YouTube</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Mail Us</h3>
+                <ul>
+                    <li>Flipkart Internet Private Limited,</li>
+                    <li>Buildings Alyssa, Begonia &</li>
+                    <li>Clove Embassy Tech Village,</li>
+                    <li>Outer Ring Road,</li>
+                    <li>Bangalore, 560103</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Registered Office Address</h3>
+                <ul>
+                    <li>Flipkart Internet Private Limited,</li>
+                    <li>Buildings Alyssa, Begonia &</li>
+                    <li>Clove Embassy Tech Village,</li>
+                    <li>Outer Ring Road,</li>
+                    <li>Bangalore, 560103</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2023 Flipkart Clone. All Rights Reserved. This is a clone website for educational purposes only.
+        </div>
+    </footer>
+</body>
+</html>

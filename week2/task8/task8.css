@@ -1,0 +1,18 @@
+.nav-menu{
+    background: color #000000;
+    padding: 10px;
+    
+}
+.nav-menu a {
+    color: #444;
+    background-color: blanchedalmond;
+    width: 100px;
+    display: inline-block;
+    border-radius: 20px;
+    padding: 10px 30px;
+    text-decoration:none ;
+    margin: 20px;
+}
+.nav-menu :hover{
+    background-color:gold
+}
